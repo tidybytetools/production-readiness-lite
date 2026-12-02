@@ -1,0 +1,59 @@
+{
+  "manifest_version": "0.3",
+  "name": "production-readiness-lite",
+  "display_name": "Production Readiness Lite",
+  "version": "1.1.0",
+  "description": "Free 15-check go or no-go scan of a repo before you ship it",
+  "long_description": "A read-only scan of a repository for 15 problems that cause release-day outages: committed .env files, keys in files, no tests or CI, no health endpoint, no timeouts, a container running as root, and more. It answers GO, GO WITH RISKS or NO-GO and shows the file and fix for each failure. It never runs your code and never prints a secret value.\n\nWant the rest? Production Readiness Kit (45 checks): https://tidybyte.gumroad.com/l/production-readiness-kit",
+  "author": {
+    "name": "Tidy Byte Tools",
+    "url": "https://tidybytetools.com"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/tidybytetools/production-readiness-lite"
+  },
+  "homepage": "https://tidybytetools.com/tools/production-readiness-lite-free/",
+  "documentation": "https://github.com/tidybytetools/production-readiness-lite#readme",
+  "support": "https://github.com/tidybytetools/production-readiness-lite/issues",
+  "icon": "icon.png",
+  "server": {
+    "type": "python",
+    "entry_point": "mcp/server.py",
+    "mcp_config": {
+      "command": "python",
+      "args": [
+        "${__dirname}/mcp/server.py"
+      ],
+      "env": {}
+    }
+  },
+  "tools": [
+    {
+      "name": "scan_production_readiness",
+      "description": "Scan a project folder with 15 checks. Read-only."
+    },
+    {
+      "name": "list_readiness_checks",
+      "description": "List the 15 checks with id, severity and area."
+    }
+  ],
+  "keywords": [
+    "production",
+    "readiness",
+    "checklist",
+    "devops",
+    "scanner"
+  ],
+  "license": "MIT",
+  "compatibility": {
+    "platforms": [
+      "darwin",
+      "win32",
+      "linux"
+    ],
+    "runtimes": {
+      "python": ">=3.8"
+    }
+  }
+}

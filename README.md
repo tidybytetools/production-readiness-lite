@@ -20,6 +20,28 @@ python3 readiness_lite.py --list-checks
 
 Exit code: 0 = GO, 1 = GO WITH RISKS, 2 = NO-GO.
 
+
+## Use it as an MCP server
+
+Your AI app can call this tool for you. It runs on your computer, reads files only, and sends nothing anywhere.
+
+**One-click (Claude Desktop and other apps that open .mcpb files):** download `production-readiness-lite-1.1.0.mcpb` from the [latest release](https://github.com/tidybytetools/production-readiness-lite/releases/latest) and open it. You need Python 3.8 or newer.
+
+**By hand:** clone this repo and add this to your MCP settings (change the path):
+
+```json
+{"mcpServers": {"production-readiness-lite": {"command": "python3", "args": ["/path/to/production-readiness-lite/mcp/server.py"]}}}
+```
+
+Tools it gives your AI app:
+
+- `scan_production_readiness`: Scan a project folder with 15 checks. Read-only.
+- `list_readiness_checks`: List the 15 checks with id, severity and area.
+
+It is also listed in the official MCP Registry as `com.tidybytetools/production-readiness-lite`.
+
+<!-- mcp-name: com.tidybytetools/production-readiness-lite -->
+
 ## What is here
 
 - `readiness_lite.py`: the scanner (Node, Python, Java and Go repos)

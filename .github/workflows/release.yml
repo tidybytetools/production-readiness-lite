@@ -1,0 +1,39 @@
+name: Check the .mcpb release
+
+# When a release is published, check that the bundle on the release is the one server.json points to.
+# The bundle is built on a maintainer's computer with scripts/build_mcpb.py and attached to the release.
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v6
+        with:
+          node-version: "22"
+      - name: Run the tests
+        run: for f in tests/test_*.py; do python3 "$f"; done
+      - name: Build the bundle (proves it packs)
+        run: python3 scripts/build_mcpb.py "$RUNNER_TEMP/mcpb"
+      - name: Check the release asset matches server.json
+        if: github.event_name == 'release'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag="${GITHUB_REF_NAME}"
+          want=$(jq -r '.packages[0].fileSha256' server.json)
+          gh release download "$tag" --pattern '*.mcpb' --dir "$RUNNER_TEMP/asset"
+          got=$(sha256sum "$RUNNER_TEMP"/asset/*.mcpb | cut -d' ' -f1)
+          echo "server.json: $want"
+          echo "release:     $got"
+          [ "$want" = "$got" ]

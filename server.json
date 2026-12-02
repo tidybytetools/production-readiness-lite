@@ -1,0 +1,45 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "com.tidybytetools/production-readiness-lite",
+  "title": "Production Readiness Lite",
+  "description": "Free 15-check go or no-go scan of a repo before you ship it. Paid 45-check kit.",
+  "repository": {
+    "url": "https://github.com/tidybytetools/production-readiness-lite",
+    "source": "github"
+  },
+  "websiteUrl": "https://tidybytetools.com/tools/production-readiness-lite-free/",
+  "version": "1.1.0",
+  "icons": [
+    {
+      "src": "https://tidybytetools.com/assets/img/mark-512.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "512x512"
+      ]
+    }
+  ],
+  "packages": [
+    {
+      "registryType": "mcpb",
+      "identifier": "https://github.com/tidybytetools/production-readiness-lite/releases/download/v1.1.0/production-readiness-lite-1.1.0.mcpb",
+      "fileSha256": "7312cb6cdb8585aa7d1ed73497d6547ec8563c5f201aebc29cb7721f61775276",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ],
+  "_meta": {
+    "io.modelcontextprotocol.registry/publisher-provided": {
+      "publisher": "Tidy Byte Tools",
+      "pricing": "free",
+      "paidVersions": [
+        {
+          "platform": "Gumroad",
+          "name": "Production Readiness Kit (45 checks)",
+          "url": "https://tidybyte.gumroad.com/l/production-readiness-kit?ref=mcp-registry"
+        }
+      ],
+      "catalog": "https://tidybytetools.com/tools.json"
+    }
+  }
+}
