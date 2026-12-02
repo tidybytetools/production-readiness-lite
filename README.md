@@ -42,4 +42,4 @@ The paid **Production Readiness Kit** has all 45 scanned checks and 22 manual qu
 
 ## License
 
-MIT. Made by Tidy Byte Tools: https://tidybytetools.github.io
+MIT. Made by Tidy Byte Tools: https://tidybytetools.com
