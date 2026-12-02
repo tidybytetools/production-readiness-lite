@@ -1,5 +1,8 @@
 # Production Readiness Lite (free)
 
+[![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](https://github.com/tidybytetools/production-readiness-lite/blob/main/LICENSE)
+[![Tests](https://github.com/tidybytetools/production-readiness-lite/actions/workflows/test.yml/badge.svg)](https://github.com/tidybytetools/production-readiness-lite/actions/workflows/test.yml)
+
 A small scanner that checks a repository for **15 of the problems that cause release-day outages**, plus the go/no-go sheet and a plain checklist.
 
 It prints GO, GO WITH RISKS or NO-GO, the file and line behind every failure, and how to fix it. It reads files only, never runs your code, never uses the network and never prints a secret value. Standard library Python 3.9 or newer.
