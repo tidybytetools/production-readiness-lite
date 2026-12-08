@@ -1,5 +1,8 @@
 # Production Readiness Lite (free)
 
+**Install in Claude Code:** `git clone https://github.com/tidybytetools/production-readiness-lite && claude mcp add production-readiness-lite -- python3 "$PWD/production-readiness-lite/mcp/server.py"`  
+**Use it when you ask:** "Is this repo ready to ship?"
+
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](https://github.com/tidybytetools/production-readiness-lite/blob/main/LICENSE)
 [![Tests](https://github.com/tidybytetools/production-readiness-lite/actions/workflows/test.yml/badge.svg)](https://github.com/tidybytetools/production-readiness-lite/actions/workflows/test.yml)
 
