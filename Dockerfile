@@ -7,5 +7,5 @@ RUN apt-get update \
 COPY . /app
 RUN useradd -m app
 USER app
-ENV PYTHONUNBUFFERED=1
-ENTRYPOINT ["python", "mcp/server.py"]
+ENV PYTHONUNBUFFERED=1 PYTHONDONTWRITEBYTECODE=1
+CMD ["python", "mcp/server.py"]

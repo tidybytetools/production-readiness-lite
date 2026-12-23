@@ -70,6 +70,14 @@ class Server:
                 text, is_error = "Tool failed: %s" % e, True
                 traceback.print_exc(file=sys.stderr)
             return self._result(mid, {"content": [{"type": "text", "text": text}], "isError": bool(is_error)})
+        # Answer the optional list calls with empty lists instead of "method not found",
+        # so MCP inspectors that ask for them (Glama lists resources and prompts) get a clean reply.
+        if method == "resources/list":
+            return self._result(mid, {"resources": []})
+        if method == "resources/templates/list":
+            return self._result(mid, {"resourceTemplates": []})
+        if method == "prompts/list":
+            return self._result(mid, {"prompts": []})
         if not is_request:
             return None  # notifications such as notifications/initialized
         return self._error(mid, -32601, "Method not found: %s" % method)
